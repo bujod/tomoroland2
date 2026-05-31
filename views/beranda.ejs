@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#F47B20">
+  <title>Tomoro Coffee</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --orange: #F47B20;
+      --orange-dark: #D96A10;
+      --orange-light: #FFF0E6;
+      --bg: #F5F0EB;
+      --white: #FFFFFF;
+      --text: #1C1C1E;
+      --muted: #8E8E93;
+      --border: #E5E5EA;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      max-width: 430px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      padding-bottom: 80px;
+      position: relative;
+    }
+
+    /* Header */
+    .header {
+      background: var(--orange);
+      padding: 16px 20px 60px;
+    }
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: white;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 1px;
+    }
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      background: rgba(255,255,255,0.25);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+    .greeting {
+      color: white;
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .greeting span { font-weight: 400; font-size: 14px; display: block; opacity: 0.85; margin-top: 2px; }
+
+    /* Banner Card */
+    .banner-wrap {
+      padding: 0 16px;
+      margin-top: -44px;
+    }
+    .banner-card {
+      background: white;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+    .banner-inner {
+      background: linear-gradient(135deg, #F47B20 0%, #FF9A4D 100%);
+      padding: 24px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 120px;
+    }
+    .banner-text h2 {
+      font-size: 26px;
+      font-weight: 800;
+      color: white;
+      line-height: 1.1;
+      letter-spacing: -0.5px;
+    }
+    .banner-text p {
+      color: rgba(255,255,255,0.8);
+      font-size: 12px;
+      margin-top: 4px;
+    }
+    .banner-prices {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 110px;
+    }
+    .price-chip {
+      background: rgba(0,0,0,0.2);
+      backdrop-filter: blur(4px);
+      border-radius: 10px;
+      padding: 6px 10px;
+      text-align: right;
+    }
+    .price-chip .label { color: rgba(255,255,255,0.8); font-size: 10px; }
+    .price-chip .price { color: white; font-size: 15px; font-weight: 700; }
+    .banner-dots {
+      display: flex;
+      gap: 5px;
+      justify-content: center;
+      padding: 10px;
+    }
+    .dot { width: 6px; height: 6px; border-radius: 3px; background: var(--border); }
+    .dot.active { background: var(--orange); width: 18px; }
+
+    /* Quick Actions */
+    .section { padding: 20px 16px 0; }
+    .section-title { font-size: 13px; color: var(--muted); font-weight: 500; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .quick-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .quick-btn {
+      background: white;
+      border-radius: 14px;
+      padding: 18px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      border: 1px solid var(--border);
+      transition: transform .15s, box-shadow .15s;
+    }
+    .quick-btn:active { transform: scale(0.97); }
+    .quick-btn.primary { background: var(--orange); border-color: var(--orange); }
+    .quick-btn .icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--orange-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    .quick-btn.primary .icon { background: rgba(255,255,255,0.2); }
+    .quick-btn .label { font-size: 14px; font-weight: 600; color: var(--text); }
+    .quick-btn.primary .label { color: white; }
+
+    /* Info strip */
+    .info-strip {
+      margin: 16px 16px 0;
+      background: var(--orange-light);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .info-strip p { font-size: 13px; color: var(--orange-dark); font-weight: 500; }
+    .info-strip span { font-size: 22px; }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      background: white;
+      border-top: 1px solid var(--border);
+      display: flex;
+      z-index: 100;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .nav-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px 0 8px;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 11px;
+      gap: 4px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 500;
+    }
+    .nav-item.active { color: var(--orange); }
+    .nav-item svg { width: 22px; height: 22px; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-icon">☕</div>
+        TOMOROLAND
+      </div>
+    </div>
+    <div class="greeting">
+      Hi, GUEST
+      <span>Selamat datang di Tomoro Coffee!</span>
+    </div>
+  </div>
+
+  <div class="banner-wrap">
+    <div class="banner-card">
+      <div class="banner-inner">
+        <div class="banner-text">
+          <h2>HEALING<br>SERIES</h2>
+          <p>Healing Journey,<br>Flavour Echoes</p>
+        </div>
+        <div class="banner-prices">
+          <div class="price-chip">
+            <div class="label">Matcha Latte</div>
+            <div class="price">Rp 29k</div>
+          </div>
+          <div class="price-chip">
+            <div class="label">Oat Latte</div>
+            <div class="price">Rp 33k</div>
+          </div>
+        </div>
+      </div>
+      <div class="banner-dots">
+        <div class="dot active"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Mulai dari sini</div>
+    <div class="quick-grid">
+      <a href="/outlets" class="quick-btn primary">
+        <div class="icon">🏪</div>
+        <span class="label">Cari Outlet</span>
+      </a>
+      <a href="/outlets" class="quick-btn">
+        <div class="icon">📋</div>
+        <span class="label">Lihat Menu</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="info-strip">
+    <span>☕</span>
+    <p>Temukan outlet Tomoro Coffee terdekat dan lihat menu tersedia.</p>
+  </div>
+
+  <nav class="bottom-nav">
+    <a href="/beranda" class="nav-item active">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      Beranda
+    </a>
+    <a href="/outlets" class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Outlet
+    </a>
+    <a href="/saya" class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Saya
+    </a>
+  </nav>
+
+</body>
+</html>

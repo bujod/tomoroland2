@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Profil – Tomoro Coffee</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --orange: #F47B20;
+      --orange-light: #FFF0E6;
+      --bg: #F5F0EB;
+      --white: #FFFFFF;
+      --text: #1C1C1E;
+      --muted: #8E8E93;
+      --border: #E5E5EA;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      max-width: 430px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      padding-bottom: 80px;
+    }
+
+    .profile-header {
+      background: white;
+      padding: 24px 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--orange-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+    .profile-info { flex: 1; }
+    .profile-name { font-size: 18px; font-weight: 700; color: var(--text); }
+    .profile-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .tomoro-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .menu-section {
+      margin: 16px;
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+    .menu-row {
+      display: flex;
+      align-items: center;
+      padding: 16px;
+      text-decoration: none;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+      transition: background .15s;
+    }
+    .menu-row:last-child { border-bottom: none; }
+    .menu-row:active { background: var(--bg); }
+    .row-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--orange-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      margin-right: 12px;
+      flex-shrink: 0;
+    }
+    .row-label { font-size: 14px; font-weight: 500; flex: 1; }
+    .row-arrow { color: var(--muted); font-size: 18px; }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      background: white;
+      border-top: 1px solid var(--border);
+      display: flex;
+      z-index: 100;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .nav-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px 0 8px;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 11px;
+      gap: 4px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 500;
+    }
+    .nav-item.active { color: var(--orange); }
+    .nav-item svg { width: 22px; height: 22px; }
+  </style>
+</head>
+<body>
+
+  <div class="profile-header">
+    <div class="avatar">👤</div>
+    <div class="profile-info">
+      <div class="profile-name">GUEST</div>
+      <div class="profile-sub">Login untuk akses penuh</div>
+    </div>
+    <div class="tomoro-icon">☕</div>
+  </div>
+
+  <div class="menu-section">
+    <a href="/outlets" class="menu-row">
+      <div class="row-icon">🏪</div>
+      <span class="row-label">Cari Outlet</span>
+      <span class="row-arrow">›</span>
+    </a>
+    <a href="#" class="menu-row">
+      <div class="row-icon">📍</div>
+      <span class="row-label">Alamat Saya</span>
+      <span class="row-arrow">›</span>
+    </a>
+    <a href="#" class="menu-row">
+      <div class="row-icon">❓</div>
+      <span class="row-label">Pusat Bantuan</span>
+      <span class="row-arrow">›</span>
+    </a>
+    <a href="#" class="menu-row">
+      <div class="row-icon">🌐</div>
+      <span class="row-label">Pengaturan Bahasa</span>
+      <span class="row-arrow">›</span>
+    </a>
+  </div>
+
+  <nav class="bottom-nav">
+    <a href="/beranda" class="nav-item">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      Beranda
+    </a>
+    <a href="/outlets" class="nav-item">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+      Outlet
+    </a>
+    <a href="/saya" class="nav-item active">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v2h20v-2c0-3.3-6.7-5-10-5z"/></svg>
+      Saya
+    </a>
+  </nav>
+
+</body>
+</html>

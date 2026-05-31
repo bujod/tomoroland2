@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#F47B20">
+  <title>Pilih Outlet – Tomoro Coffee</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --orange: #F47B20;
+      --orange-light: #FFF0E6;
+      --bg: #F5F0EB;
+      --white: #FFFFFF;
+      --text: #1C1C1E;
+      --muted: #8E8E93;
+      --border: #E5E5EA;
+      --green: #34C759;
+      --red: #FF3B30;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      max-width: 430px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      padding-bottom: 80px;
+    }
+
+    /* Top Header */
+    .page-header {
+      background: white;
+      padding: 14px 16px 12px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .page-label {
+      font-size: 11px;
+      color: var(--orange);
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .page-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Stats bar */
+    .stats-bar {
+      display: flex;
+      gap: 10px;
+      padding: 12px 16px 0;
+    }
+    .stat-chip {
+      background: white;
+      border-radius: 10px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    .stat-chip .dot { width: 8px; height: 8px; border-radius: 50%; }
+    .stat-chip.all .dot { background: var(--orange); }
+    .stat-chip.open .dot { background: var(--green); }
+    .stat-chip.closed .dot { background: var(--muted); }
+
+    /* Filter Tabs */
+    .filter-section { padding: 14px 16px 0; }
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+    }
+    .tab-btn {
+      padding: 8px 18px;
+      border-radius: 20px;
+      border: 1.5px solid var(--border);
+      background: white;
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .tab-btn.active {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: white;
+    }
+
+    /* Search */
+    .search-wrap {
+      padding: 12px 16px 0;
+    }
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: white;
+      border-radius: 12px;
+      padding: 10px 14px;
+      gap: 8px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      border: 1.5px solid var(--border);
+      transition: border-color .2s;
+    }
+    .search-box:focus-within { border-color: var(--orange); }
+    .search-box svg { width: 18px; height: 18px; color: var(--muted); flex-shrink: 0; }
+    .search-box input {
+      border: none;
+      outline: none;
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      color: var(--text);
+      width: 100%;
+      background: transparent;
+    }
+    .search-box input::placeholder { color: var(--muted); }
+
+    /* Store List */
+    .store-list { padding: 12px 16px 0; }
+    .store-count {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+    .store-count span { color: var(--orange); font-weight: 600; }
+
+    .store-card {
+      background: white;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      border: 1px solid transparent;
+      transition: border-color .2s, transform .15s;
+    }
+    .store-card:active { transform: scale(0.98); }
+    .store-card.open { border-color: rgba(52, 199, 89, 0.2); }
+
+    .store-info { flex: 1; min-width: 0; }
+    .store-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .store-address {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .store-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .status-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+    .status-badge.buka {
+      background: rgba(52,199,89,0.12);
+      color: #1E8A3C;
+    }
+    .status-badge.tutup {
+      background: rgba(142,142,147,0.12);
+      color: var(--muted);
+    }
+    .menu-btn {
+      background: var(--orange);
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: opacity .2s;
+    }
+    .menu-btn:hover { opacity: 0.9; }
+    .menu-btn.disabled {
+      background: var(--border);
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      display: none;
+    }
+    .empty-state.show { display: block; }
+    .empty-icon { font-size: 48px; margin-bottom: 12px; }
+    .empty-state p { color: var(--muted); font-size: 14px; }
+
+    /* Error state */
+    .error-state {
+      margin: 16px;
+      background: #FFF2F0;
+      border: 1px solid #FFCCC7;
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 13px;
+      color: #CF1322;
+    }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      background: white;
+      border-top: 1px solid var(--border);
+      display: flex;
+      z-index: 100;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .nav-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px 0 8px;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 11px;
+      gap: 4px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 500;
+    }
+    .nav-item.active { color: var(--orange); }
+    .nav-item svg { width: 22px; height: 22px; }
+  </style>
+</head>
+<body>
+
+  <div class="page-header">
+    <div class="page-label">📍 Pilih Outlet</div>
+    <div class="page-title">Outlet Terdekat</div>
+  </div>
+
+  <%
+    const openStores = stores.filter(s => s.businessStatus === 0);
+    const closedStores = stores.filter(s => s.businessStatus !== 0);
+  %>
+
+  <div class="stats-bar">
+    <div class="stat-chip all"><div class="dot"></div><%= stores.length %> Outlet</div>
+    <div class="stat-chip open"><div class="dot"></div><%= openStores.length %> Buka</div>
+    <div class="stat-chip closed"><div class="dot"></div><%= closedStores.length %> Tutup</div>
+  </div>
+
+  <div class="filter-section">
+    <div class="filter-tabs">
+      <button class="tab-btn active" onclick="filterStores('all', this)">Semua</button>
+      <button class="tab-btn" onclick="filterStores('open', this)">Buka (<%= openStores.length %>)</button>
+      <button class="tab-btn" onclick="filterStores('closed', this)">Tutup (<%= closedStores.length %>)</button>
+    </div>
+  </div>
+
+  <div class="search-wrap">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input type="text" id="searchInput" placeholder="Cari nama outlet atau alamat..." oninput="handleSearch()">
+    </div>
+  </div>
+
+  <div class="store-list">
+    <% if (stores.length === 0) { %>
+      <div class="error-state">
+        ⚠️ Gagal memuat data outlet. Silakan refresh halaman.
+      </div>
+    <% } else { %>
+      <div class="store-count" id="countLabel">Menampilkan <span id="countNum"><%= stores.length %></span> outlet</div>
+      <div id="storeContainer">
+        <% stores.forEach(store => { %>
+          <div class="store-card <%= store.businessStatus === 0 ? 'open' : 'closed' %>"
+               data-name="<%= (store.storeName || '').toLowerCase() %>"
+               data-address="<%= (store.storeAddress || '').toLowerCase() %>"
+               data-status="<%= store.businessStatus === 0 ? 'open' : 'closed' %>">
+            <div class="store-info">
+              <div class="store-name"><%= store.storeName %></div>
+              <div class="store-address"><%= store.storeAddress %></div>
+            </div>
+            <div class="store-right">
+              <% if (store.businessStatus === 0) { %>
+                <span class="status-badge buka">● Buka</span>
+                <a href="/menu/<%= store.storeCode %>?name=<%= encodeURIComponent(store.storeName) %>" class="menu-btn">Lihat Menu</a>
+              <% } else { %>
+                <span class="status-badge tutup">Tutup</span>
+                <span class="menu-btn disabled">Tutup</span>
+              <% } %>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">🔍</div>
+        <p>Outlet tidak ditemukan.<br>Coba kata kunci lain.</p>
+      </div>
+    <% } %>
+  </div>
+
+  <nav class="bottom-nav">
+    <a href="/beranda" class="nav-item">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      Beranda
+    </a>
+    <a href="/outlets" class="nav-item active">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+      Outlet
+    </a>
+    <a href="/saya" class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Saya
+    </a>
+  </nav>
+
+  <script>
+    let currentFilter = 'all';
+    let currentSearch = '';
+
+    function filterStores(filter, btn) {
+      currentFilter = filter;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyFilters();
+    }
+
+    function handleSearch() {
+      currentSearch = document.getElementById('searchInput').value.toLowerCase();
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const cards = document.querySelectorAll('.store-card');
+      let visible = 0;
+      cards.forEach(card => {
+        const name = card.dataset.name || '';
+        const addr = card.dataset.address || '';
+        const status = card.dataset.status;
+        const matchSearch = !currentSearch || name.includes(currentSearch) || addr.includes(currentSearch);
+        const matchFilter = currentFilter === 'all' || status === currentFilter;
+        const show = matchSearch && matchFilter;
+        card.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+      document.getElementById('countNum').textContent = visible;
+      document.getElementById('emptyState').classList.toggle('show', visible === 0);
+    }
+  </script>
+</body>
+</html>
